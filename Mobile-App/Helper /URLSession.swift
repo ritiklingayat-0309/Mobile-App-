@@ -2,7 +2,6 @@
 //  URLSession.swift
 //  Mobile-App
 //
-//  Created by Ritik Lingayat on 23/07/25.
 //
 
 import Foundation
