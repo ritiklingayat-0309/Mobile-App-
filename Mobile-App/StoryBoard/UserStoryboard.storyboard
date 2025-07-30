@@ -19,8 +19,8 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="5qn-MO-BMC">
-                                <rect key="frame" x="20" y="138" width="353" height="290"/>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="5qn-MO-BMC">
+                                <rect key="frame" x="20" y="190" width="353" height="330"/>
                                 <subviews>
                                     <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="User Name" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="ahW-KX-swx" colorLabel="IBBuiltInLabel-Red">
                                         <rect key="frame" x="0.0" y="0.0" width="353" height="50"/>
@@ -37,7 +37,7 @@
                                         </connections>
                                     </textField>
                                     <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Email ID" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Nzh-HR-PzC">
-                                        <rect key="frame" x="0.0" y="60" width="353" height="50"/>
+                                        <rect key="frame" x="0.0" y="70" width="353" height="50"/>
                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                         <color key="tintColor" systemColor="secondarySystemBackgroundColor"/>
                                         <constraints>
@@ -50,11 +50,11 @@
                                         </connections>
                                     </textField>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="aMI-gG-oum">
-                                        <rect key="frame" x="0.0" y="120" width="353" height="50"/>
+                                        <rect key="frame" x="0.0" y="140" width="353" height="50"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Date of Birth :" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5Hr-hs-Jn0">
-                                                <rect key="frame" x="16" y="9.9999999999999982" width="321" height="20.333333333333329"/>
-                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <rect key="frame" x="10" y="10" width="327" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
@@ -78,15 +78,15 @@
                                             <constraint firstItem="yDz-qu-R0D" firstAttribute="leading" secondItem="aMI-gG-oum" secondAttribute="leading" id="Yw4-Fi-Za3"/>
                                             <constraint firstAttribute="bottom" secondItem="yDz-qu-R0D" secondAttribute="bottom" id="hSu-bR-ZQe"/>
                                             <constraint firstAttribute="height" constant="50" id="nrQ-TO-OQ7"/>
-                                            <constraint firstItem="5Hr-hs-Jn0" firstAttribute="leading" secondItem="aMI-gG-oum" secondAttribute="leading" constant="16" id="yqz-rc-Ry7"/>
+                                            <constraint firstItem="5Hr-hs-Jn0" firstAttribute="leading" secondItem="aMI-gG-oum" secondAttribute="leading" constant="10" id="yqz-rc-Ry7"/>
                                             <constraint firstAttribute="trailing" secondItem="5Hr-hs-Jn0" secondAttribute="trailing" constant="16" id="z2P-34-aUm"/>
                                         </constraints>
                                     </view>
                                     <datePicker hidden="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" datePickerMode="date" style="inline" translatesAutoresizingMaskIntoConstraints="NO" id="vAV-U9-KKl">
-                                        <rect key="frame" x="0.0" y="175" width="353" height="0.0"/>
+                                        <rect key="frame" x="0.0" y="200" width="353" height="0.0"/>
                                     </datePicker>
                                     <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OLF-ph-XKv">
-                                        <rect key="frame" x="0.0" y="175" width="353" height="0.0"/>
+                                        <rect key="frame" x="0.0" y="200" width="353" height="0.0"/>
                                         <state key="normal" title="Button"/>
                                         <buttonConfiguration key="configuration" style="plain" title="Submit"/>
                                         <connections>
@@ -94,7 +94,7 @@
                                         </connections>
                                     </button>
                                     <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Password" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="jAA-l0-ffl">
-                                        <rect key="frame" x="0.0" y="180" width="353" height="50"/>
+                                        <rect key="frame" x="0.0" y="210" width="353" height="50"/>
                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                         <color key="tintColor" systemColor="labelColor"/>
                                         <constraints>
@@ -107,7 +107,7 @@
                                         </connections>
                                     </textField>
                                     <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Confirm Password" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="YLo-z2-uyU">
-                                        <rect key="frame" x="0.0" y="240" width="353" height="50"/>
+                                        <rect key="frame" x="0.0" y="280" width="353" height="50"/>
                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                         <color key="tintColor" systemColor="labelColor"/>
                                         <constraints>
@@ -124,7 +124,7 @@
                                 <color key="tintColor" name="AccentColor"/>
                             </stackView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XGQ-am-J14">
-                                <rect key="frame" x="20" y="458" width="353" height="50"/>
+                                <rect key="frame" x="20" y="550" width="353" height="50"/>
                                 <color key="backgroundColor" name="AccentColor"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="50" id="Y7R-7H-W5Y"/>
@@ -138,14 +138,23 @@
                                     <action selector="userRegistration:" destination="5iB-dH-Msv" eventType="touchUpInside" id="NDA-B7-WlF"/>
                                 </connections>
                             </button>
+                            <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="person.crop.square.badge.camera.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="4vW-xm-LJY">
+                                <rect key="frame" x="146.66666666666666" y="71.666666666666657" width="103.66666666666666" height="99.666666666666686"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="100" id="28P-Hk-teI"/>
+                                    <constraint firstAttribute="height" constant="100" id="7na-XW-FfZ"/>
+                                </constraints>
+                            </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="3u4-gF-nZ5"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="4vW-xm-LJY" firstAttribute="centerX" secondItem="3XM-cr-NfD" secondAttribute="centerX" id="3C3-FD-g2O"/>
+                            <constraint firstItem="5qn-MO-BMC" firstAttribute="top" secondItem="4vW-xm-LJY" secondAttribute="bottom" constant="20" id="C7n-Qb-Db2"/>
+                            <constraint firstItem="4vW-xm-LJY" firstAttribute="top" secondItem="3XM-cr-NfD" secondAttribute="top" constant="70" id="Egl-gH-S0Z"/>
                             <constraint firstAttribute="trailing" secondItem="XGQ-am-J14" secondAttribute="trailing" constant="20" id="POc-C0-9Yp"/>
                             <constraint firstItem="XGQ-am-J14" firstAttribute="leading" secondItem="3u4-gF-nZ5" secondAttribute="leading" constant="20" id="V9K-34-yZw"/>
                             <constraint firstItem="3u4-gF-nZ5" firstAttribute="trailing" secondItem="5qn-MO-BMC" secondAttribute="trailing" constant="20" id="kE2-ap-zsc"/>
-                            <constraint firstItem="5qn-MO-BMC" firstAttribute="top" secondItem="3u4-gF-nZ5" secondAttribute="top" constant="20" id="kh6-DO-0uG"/>
                             <constraint firstItem="5qn-MO-BMC" firstAttribute="leading" secondItem="3u4-gF-nZ5" secondAttribute="leading" constant="20" id="nQ0-39-21u"/>
                             <constraint firstItem="XGQ-am-J14" firstAttribute="top" secondItem="5qn-MO-BMC" secondAttribute="bottom" constant="30" id="xpo-KD-LZA"/>
                         </constraints>
@@ -155,6 +164,7 @@
                         <outlet property="btnCalender" destination="yDz-qu-R0D" id="ncb-1N-hKm"/>
                         <outlet property="btnSubmitData" destination="OLF-ph-XKv" id="fAU-g0-afd"/>
                         <outlet property="datapic" destination="vAV-U9-KKl" id="fJH-XA-rEV"/>
+                        <outlet property="imgView" destination="4vW-xm-LJY" id="qyr-qr-8Tp"/>
                         <outlet property="lblDob" destination="5Hr-hs-Jn0" id="kfg-W0-CNv"/>
                         <outlet property="registrationbtn" destination="XGQ-am-J14" id="xsg-Af-Thf"/>
                         <outlet property="userConfimPasstxt" destination="YLo-z2-uyU" id="uwh-Mc-zjW"/>
@@ -417,6 +427,13 @@
                                                             <outlet property="delegate" destination="0Ii-HL-90Z" id="Vyv-Rt-qTF"/>
                                                         </connections>
                                                     </textField>
+                                                    <pickerView hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dqh-qO-6eE">
+                                                        <rect key="frame" x="0.0" y="410" width="361" height="0.0"/>
+                                                        <connections>
+                                                            <outlet property="dataSource" destination="0Ii-HL-90Z" id="jL9-Ns-dg1"/>
+                                                            <outlet property="delegate" destination="0Ii-HL-90Z" id="8aZ-Dv-d4u"/>
+                                                        </connections>
+                                                    </pickerView>
                                                     <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="City" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="5Cw-4a-tBH">
                                                         <rect key="frame" x="0.0" y="420" width="361" height="50"/>
                                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -427,6 +444,13 @@
                                                             <outlet property="delegate" destination="0Ii-HL-90Z" id="tcR-Lj-w4a"/>
                                                         </connections>
                                                     </textField>
+                                                    <pickerView hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7XJ-CQ-tFp">
+                                                        <rect key="frame" x="0.0" y="480" width="361" height="0.0"/>
+                                                        <connections>
+                                                            <outlet property="dataSource" destination="0Ii-HL-90Z" id="1aD-CP-UAc"/>
+                                                            <outlet property="delegate" destination="0Ii-HL-90Z" id="d9U-Rj-4pN"/>
+                                                        </connections>
+                                                    </pickerView>
                                                     <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Address 1" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="t5x-Vp-85R">
                                                         <rect key="frame" x="0.0" y="490" width="361" height="50"/>
                                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -508,6 +532,7 @@
                     <connections>
                         <outlet property="Address1txt" destination="t5x-Vp-85R" id="Qwp-Hi-Gyw"/>
                         <outlet property="Address2" destination="Qea-i1-FdK" id="1iG-Sn-AHO"/>
+                        <outlet property="cityPicker" destination="7XJ-CQ-tFp" id="Sef-me-GSd"/>
                         <outlet property="citytxt" destination="5Cw-4a-tBH" id="CaH-Op-MAW"/>
                         <outlet property="dobtxt" destination="Rno-2C-cIs" id="Om3-PN-pkq"/>
                         <outlet property="emailtxt" destination="nLo-fA-14Y" id="A1y-V4-PxG"/>
@@ -516,6 +541,7 @@
                         <outlet property="mobletxt" destination="wEZ-xC-Ihc" id="jx0-kw-Owx"/>
                         <outlet property="pincodetxt" destination="5A7-KR-bV1" id="ETx-34-1VK"/>
                         <outlet property="scrollView" destination="NuQ-lS-PxG" id="rx0-KI-rwK"/>
+                        <outlet property="statePicker" destination="dqh-qO-6eE" id="gi6-zw-A7b"/>
                         <outlet property="statetxt" destination="ep4-7a-Mv1" id="LDQ-UR-OeU"/>
                         <outlet property="submitbtn" destination="N8b-bs-VJP" id="Tfh-Mn-Kem"/>
                     </connections>
@@ -530,6 +556,7 @@
         <image name="envelope.fill" catalog="system" width="128" height="85"/>
         <image name="ic_demo2ChatG" width="1024" height="1024"/>
         <image name="person.badge.plus.fill" catalog="system" width="128" height="126"/>
+        <image name="person.crop.square.badge.camera.fill" catalog="system" width="128" height="109"/>
         <namedColor name="AccentColor">
             <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

@@ -27,8 +27,7 @@ class AddressViewController: UIViewController {
             lblEmptyAddress.isHidden = false
             tblAddressList.isHidden = true
         }
-        else
-        {
+        else {
             lblEmptyAddress.isHidden = true
             tblAddressList.isHidden = false
         }
@@ -36,8 +35,7 @@ class AddressViewController: UIViewController {
         tblAddressList.reloadData()
     }
     
-    @IBAction func AddNewAddreBtnClick(_ sender: Any)
-    {
+    @IBAction func AddNewAddreBtnClick(_ sender: Any) {
         let storyboard = UIStoryboard(name: "UserStoryboard", bundle: nil)
         if let secondVC = storyboard.instantiateViewController(withIdentifier: "AddressFormViewController") as? AddressFormViewController{
             self.navigationController?.pushViewController(secondVC, animated: true)

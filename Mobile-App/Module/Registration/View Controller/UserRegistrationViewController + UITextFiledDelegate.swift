@@ -33,3 +33,13 @@ extension UserRegistrationViewController : UITextFieldDelegate {
         return true
     }
 }
+
+extension UserRegistrationViewController : UIImagePickerControllerDelegate, UINavigationControllerDelegate{
+    
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+        imgView.image = info[UIImagePickerController.InfoKey.editedImage] as? UIImage
+        dismiss(animated: true)
+    }
+
+    
+}

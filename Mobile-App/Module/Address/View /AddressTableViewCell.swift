@@ -30,19 +30,16 @@ class AddressTableViewCell: UITableViewCell {
         // Initialization code
     }
     
-    override func setSelected(_ selected: Bool, animated: Bool)
-    {
+    override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
     }
     
-    @IBAction func editBtnClick(_ sender: Any)
-    {
+    @IBAction func editBtnClick(_ sender: Any) {
         print("edit")
         editBtnClick()
     }
     
-    @IBAction func deleteBtnClick(_ sender: Any)
-    {
+    @IBAction func deleteBtnClick(_ sender: Any) {
         print("delete button click")
         deleteBtnClick()
     }

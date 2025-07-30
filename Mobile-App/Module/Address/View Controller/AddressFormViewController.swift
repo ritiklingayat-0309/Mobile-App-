@@ -9,6 +9,13 @@ import UIKit
 
 class AddressFormViewController: UIViewController {
     
+    var selectedState: String?
+        var selectedCity: String?
+        var isSelectingState = true
+        let stateList = Address.stateList
+        var cityList: [String] = []
+        let pickerView = UIPickerView()
+    
     @IBOutlet weak var firstNametxt: UITextField!
     @IBOutlet weak var lastNametxt: UITextField!
     @IBOutlet weak var emailtxt: UITextField!
@@ -21,11 +28,27 @@ class AddressFormViewController: UIViewController {
     @IBOutlet weak var pincodetxt: UITextField!
     @IBOutlet weak var submitbtn: UIButton!
     @IBOutlet weak var scrollView: UIScrollView!
+    @IBOutlet weak var cityPicker: UIPickerView!
+    @IBOutlet weak var statePicker: UIPickerView!
+    
     var editableAddress: Address?
     var addressIndex: Int?
     
+    
+
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        pickerView.delegate = self
+        pickerView.dataSource = self
+        statetxt.delegate = self
+        citytxt.delegate = self
+               
+        statetxt.inputView = pickerView
+        citytxt.inputView = pickerView
+        
+        
+
         self.title = "Add Address"
         firstNametxt.setPadding(left: 10, right: 10)
         lastNametxt.setPadding(left: 10, right: 10)
@@ -141,3 +164,65 @@ class AddressFormViewController: UIViewController {
         return nil
     }
 }
+
+extension AddressFormViewController: UITextFieldDelegate {
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+            if textField == statetxt || textField == citytxt {
+                return false // block typing
+            }
+            return true
+        }
+    
+    func textFieldDidBeginEditing(_ textField: UITextField) {
+        if textField == statetxt {
+            isSelectingState = true
+            pickerView.reloadAllComponents()
+            if let selectedState = statetxt.text,
+               let index = stateList.firstIndex(of: selectedState) {
+                pickerView.selectRow(index, inComponent: 0, animated: false)
+            }
+        } else if textField == citytxt {
+            isSelectingState = false
+            if statetxt.text?.isEmpty ?? true {
+                UIAlertController.showAlert(title: "Error", message: "Please select a state first.", viewController: self)
+                textField.resignFirstResponder()
+            } else {
+                pickerView.reloadAllComponents()
+                if let selectedCity = citytxt.text,
+                   let index = cityList.firstIndex(of: selectedCity) {
+                    pickerView.selectRow(index, inComponent: 0, animated: false)
+                }
+            }
+        }
+    }
+    
+}
+
+extension AddressFormViewController: UIPickerViewDelegate, UIPickerViewDataSource {
+    
+    func numberOfComponents(in pickerView: UIPickerView) -> Int {
+        return 1
+    }
+    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
+        return isSelectingState ? stateList.count : cityList.count
+    }
+    func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
+        return isSelectingState ? stateList[row] : cityList[row]
+    }
+    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
+        if isSelectingState {
+            selectedState = stateList[row]
+            statetxt.text = selectedState
+            // Load cities for the selected state
+            cityList = Address.cities(forState: selectedState!)
+            citytxt.text = "" // reset city if state changes
+            citytxt.isUserInteractionEnabled = true
+        } else {
+            selectedCity = cityList[row]
+            citytxt.text = selectedCity
+        }
+    }
+}
+
+
+

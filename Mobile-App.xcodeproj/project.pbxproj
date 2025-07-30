@@ -8,11 +8,13 @@
 
 /* Begin PBXBuildFile section */
 		A30EADF42E320FF700DCB358 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A30EADF32E320FF700DCB358 /* WebKit.framework */; };
+		A3D0E58C2E3A2C2A00E45E4B /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A3D0E58B2E3A2C2A00E45E4B /* CoreData.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		A30EADF32E320FF700DCB358 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 		A3AAD76E2E282F80006D8899 /* Mobile-App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Mobile-App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3D0E58B2E3A2C2A00E45E4B /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -42,6 +44,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A30EADF42E320FF700DCB358 /* WebKit.framework in Frameworks */,
+				A3D0E58C2E3A2C2A00E45E4B /* CoreData.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -51,6 +54,7 @@
 		A30EADF22E320FF700DCB358 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				A3D0E58B2E3A2C2A00E45E4B /* CoreData.framework */,
 				A30EADF32E320FF700DCB358 /* WebKit.framework */,
 			);
 			name = Frameworks;

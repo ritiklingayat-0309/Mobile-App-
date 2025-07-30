@@ -5,6 +5,7 @@
 //  Created by Ritik Lingayat on 10/07/25.
 //
 
+import CoreData
 import UIKit
 
 class UserRegistrationViewController: UIViewController {
@@ -20,9 +21,14 @@ class UserRegistrationViewController: UIViewController {
     @IBOutlet weak var registrationbtn: UIButton!
     var objRedirect2 : PageType = .Register
     @IBOutlet weak var ViewFordate: UIView!
+    @IBOutlet weak var imgView: UIImageView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        let tabGesture = UITapGestureRecognizer(target: self, action: #selector(imgeTab))
+        imgView.addGestureRecognizer(tabGesture)
+        
         if objRedirect2 == .EditProfile {
             //edit profile use the Same UI
             self.title = "Edit Profile"
@@ -47,18 +53,46 @@ class UserRegistrationViewController: UIViewController {
         userConfimPasstxt.setPadding(left:10, right: 10)
     }
     
+    @objc func imgeTab() {
+        let pickerController = UIImagePickerController()
+        pickerController.delegate = self
+        pickerController.allowsEditing = true
+        present(pickerController, animated: true)
+        
+    }
+    
     @IBAction func calenderBtnClick(_ sender: Any) {
-        datapic.isHidden = false
-        btnSubmitData.isHidden = false
+//        datapic.isHidden = false
+//       btnSubmitData.isHidden = false
+        let datePicker = UIDatePicker()
+                   datePicker.datePickerMode = .date
+                   datePicker.maximumDate = Date()
+                   datePicker.preferredDatePickerStyle = .wheels
+              let alert = UIAlertController(title: "Select Date of Birth", message: "\n\n\n\n\n\n\n\n\n", preferredStyle: .actionSheet)
+                 alert.isModalInPresentation = true
+                 datePicker.frame = CGRect(x: 0, y: 30, width: alert.view.bounds.width - 20, height: 200)
+                 alert.view.addSubview(datePicker)
+                 let ok = UIAlertAction(title: "Done", style: .default) { _ in
+                     let formatter = DateFormatter()
+                     formatter.dateFormat = "dd-MM-yyyy"
+                     self.lblDob.text = formatter.string(from: datePicker.date)
+                     self.lblDob.textColor = .black
+                 }
+                 let cancel = UIAlertAction(title: "Cancel", style: .cancel, handler: nil)
+                 alert.addAction(ok)
+                 alert.addAction(cancel)
+                 self.present(alert, animated: true, completion: nil)
+
+        
     }
     
     @IBAction func submitDateClick(_ sender: Any) {
-        datapic.isHidden = true
-        btnSubmitData.isHidden = true
-        let formatter = DateFormatter()
-        formatter.dateFormat = "dd/MM/yyyy"
-        let selectedDate = formatter.string(from: datapic.date)
-        lblDob.text = "\(selectedDate)"
+//        datapic.isHidden = true
+//        btnSubmitData.isHidden = true
+//        let formatter = DateFormatter()
+//        formatter.dateFormat = "dd/MM/yyyy"
+//        let selectedDate = formatter.string(from: datapic.date)
+//        lblDob.text = "\(selectedDate)"
     }
     
     //tuch up inside method for validataion
@@ -68,6 +102,30 @@ class UserRegistrationViewController: UIViewController {
         let email = userMailtxt.text ?? ""
         let password = userPassTxt.text ?? ""
         let confirmPassword = userConfimPasstxt.text ?? ""
+        
+        
+        guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return }
+        let context = appDelegate.persistentContainer.viewContext
+        
+        let user = NSEntityDescription.insertNewObject(forEntityName: "User_Registration", into: context)
+        
+        user.setValue(username, forKey: "username")
+        user.setValue(email, forKey: "email")
+        user.setValue(password, forKey: "password")
+        user.setValue(lblDob.text ?? "", forKey: "dob")
+        
+        // Convert UIImage to Data
+        if let image = imgView.image, let imageData = image.jpegData(compressionQuality: 0.8) {
+            user.setValue(imageData, forKey: "profileImage")
+        }
+        
+        do {
+                    try context.save()
+                    print("✅ User registered successfully with image.")
+                } catch {
+                    print("❌ Failed to save user: \(error.localizedDescription)")
+                }
+       
         
         //apply validation
         if email.isEmpty && password.isEmpty && confirmPassword.isEmpty && username.isEmpty {
@@ -137,7 +195,6 @@ class UserRegistrationViewController: UIViewController {
                 self.title = "Registration"
                 self.navigationItem.hidesBackButton = false
                 self.navigationController?.navigationBar.isHidden = false
-                
                 let storyboard = UIStoryboard(name: "ProductStorybord", bundle: nil)
                 if let secondVC = storyboard.instantiateViewController(withIdentifier: "ProductViewController") as? ProductViewController{
                     self.navigationController?.pushViewController(secondVC, animated: true)
