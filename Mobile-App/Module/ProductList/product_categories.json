@@ -1,0 +1,32 @@
+[
+  {
+    "categoryId": 101,
+    "categoryDisplayName": "iPhone 12 Series",
+    "categoryName": "iphone12"
+  },
+  {
+    "categoryId": 102,
+    "categoryDisplayName": "iPhone 13 Series",
+    "categoryName": "iphone13"
+  },
+  {
+    "categoryId": 103,
+    "categoryDisplayName": "iPhone 14 Series",
+    "categoryName": "iphone14"
+  },
+  {
+    "categoryId": 104,
+    "categoryDisplayName": "iPhone 15 Series",
+    "categoryName": "iphone15"
+  },
+  {
+    "categoryId": 105,
+    "categoryDisplayName": "iPhone 16 Series",
+    "categoryName": "iphone16"
+  },
+  {
+    "categoryId": 100,
+    "categoryDisplayName": "All Products",
+    "categoryName": "all"
+  }
+]

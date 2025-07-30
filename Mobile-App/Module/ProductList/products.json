@@ -1,0 +1,202 @@
+[
+    {
+        "id": 1,
+        "strName": "iPhone 16 Pro Max",
+        "doublePprice": 49000,
+        "strPcategory": "Smartphones",
+        "strPdescription": "iPhone 14 with 6.1-inch display, A15 Bionic chip, and dual-camera system.",
+        "strPimageName": "ic_iphone_14",
+        "subDescription": "Powerful phone with advanced performance.\n- A17 chip for top speed\n- Improved thermal efficiency\n- Long battery life",
+        "arrImageNames": [
+            "ic_iPhone_16 ProMax_1",
+            "ic_iPhone_16 ProMax_2",
+            "ic_iPhone_16 ProMax_3",
+            "ic_iPhone_16 ProMax_4",
+            "ic_iPhone_16 ProMax_5"
+        ],
+        "objProductCatgory": "iphone16",
+        "categoryId": 105
+        
+    },
+    {
+        "id": 2,
+        "strName": "iPhone 14 Plus",
+        "doublePprice": 58000,
+        "strPcategory": "Smartphones",
+        "strPdescription": "iPhone 14 Plus with 6.7-inch display, powerful battery, and A15 Bionic chip.",
+        "strPimageName": "ic_iphone_16_plus",
+        "subDescription": "Big screen and excellent battery life.\n- 6.7-inch OLED display\n- 26 hours video playback\n- Cinematic mode",
+        "arrImageNames": [
+            "ic_iPhone_14 Plusa_1",
+            "ic_iPhone_14 Plusa_2",
+            "ic_iPhone_14 Plusa_3",
+            "ic_iPhone_14 Plusa_4",
+            "ic_iPhone_14 Plusa_5"
+        ],
+        "objProductCatgory": "iphone14",
+        "categoryId": 103
+    }
+    ,
+        {
+          "id": 3,
+          "strName": "iPhone 14 Pro",
+          "doublePprice": 70000,
+          "strPcategory": "Smartphones",
+          "strPdescription": "iPhone 14 Pro with Dynamic Island, A16 Bionic chip, and ProMotion display.",
+          "strPimageName": "ic_iphone_16_pro",
+          "subDescription": "Premium features with Dynamic Island.\n- Always-On Display\n- 48MP Main Camera\n- A16 Bionic Chip",
+          "arrImageNames": ["ic_iPhone_14 Pro_1", "ic_iPhone_14 Pro_2", "ic_iPhone_14 Pro_3", "ic_iPhone_14 Pro_4", "ic_iPhone_14 Pro_5"],
+          "objProductCatgory": "iphone14",
+          "categoryId": 103
+        },
+        {
+          "id": 4,
+          "strName": "iPhone 14 Pro Max",
+          "doublePprice": 80000,
+          "strPcategory": "Smartphones",
+          "strPdescription": "iPhone 14 Pro Max with 6.7-inch Super Retina XDR display and 48MP camera.",
+          "strPimageName": "ic_iphone_16_pro_max",
+          "subDescription": "Top-tier camera and display.\n- 6.7-inch ProMotion display\n- Dynamic Island UI\n- Advanced ProRAW photography",
+          "arrImageNames": ["ic_iPhone_14 Pro Max_1", "ic_iPhone_14 Pro Max_2", "ic_iPhone_14 Pro Max_3", "ic_iPhone_14 Pro Max_4", "ic_iPhone_14 Pro Max_5"],
+          "objProductCatgory": "iphone14",
+          "categoryId": 103
+        },
+        {
+          "id": 5,
+          "strName": "iPhone 13",
+          "doublePprice": 45000,
+          "strPcategory": "Smartphones",
+          "strPdescription": "iPhone 13 with A15 chip, 6.1-inch OLED display, and improved battery life.",
+          "strPimageName": "ic_iphone_13",
+          "subDescription": "Balanced performance and display.\n- Dual-camera system\n- 5G support\n- Ceramic Shield front",
+          "arrImageNames": ["ic_iPhone_13_1", "ic_iPhone_13_2", "ic_iPhone_13_3", "ic_iPhone_13_4", "ic_iPhone_13_5"],
+          "objProductCatgory": "iphone13",
+          "categoryId": 102
+        },
+        {
+          "id": 6,
+          "strName": "iPhone 13 Mini",
+          "doublePprice": 40000,
+          "strPcategory": "Smartphones",
+          "strPdescription": "iPhone 13 Mini – compact design, 5.4-inch display, and dual-camera system.",
+          "strPimageName": "ic_iphone_9",
+          "subDescription": "Compact and lightweight device.\n- Pocket-sized power\n- OLED display\n- Fast performance",
+          "arrImageNames": ["ic_iPhone_13 Mini_1", "ic_iPhone_13 Mini_2", "ic_iPhone_13 Mini_3", "ic_iPhone_13 Mini_4", "ic_iPhone_13 Mini_5"],
+          "objProductCatgory": "iphone13",
+          "categoryId": 102
+        },
+        {
+          "id": 7,
+          "strName": "iPhone 13 Pro",
+          "doublePprice": 69000,
+          "strPcategory": "Smartphones",
+          "strPdescription": "iPhone 13 Pro with ProMotion display, triple cameras, and A15 Bionic chip.",
+          "strPimageName": "ic_iphone_15_pro",
+          "subDescription": "Smooth display and pro-grade camera.\n- 120Hz refresh rate\n- LiDAR Scanner\n- Macro photography",
+          "arrImageNames": ["ic_iPhone_13 Pro_1", "ic_iPhone_13 Pro_2", "ic_iPhone_13 Pro_3", "ic_iPhone_13 Pro_4", "ic_iPhone_13 Pro_5"],
+          "objProductCatgory": "iphone13",
+          "categoryId": 102
+        },
+        {
+          "id": 8,
+          "strName": "iPhone 13 Pro Max",
+          "doublePprice": 77000,
+          "strPcategory": "Smartphones",
+          "strPdescription": "iPhone 13 Pro Max with cinematic mode and longest battery life ever in iPhone.",
+          "strPimageName": "ic_iphone_15_pro_max",
+          "subDescription": "Excellent battery with pro features.\n- 28 hours video playback\n- Dolby Vision HDR\n- A15 Bionic chip",
+          "arrImageNames": ["ic_iPhone_13 Pro Max_1", "ic_iPhone_13 Pro Max_2", "ic_iPhone_13 Pro Max_3", "ic_iPhone_13 Pro Max_4", "ic_iPhone_13 Pro Max_5"],
+          "objProductCatgory": "iphone13",
+          "categoryId": 102
+        },
+        {
+          "id": 9,
+          "strName": "iPhone 12",
+          "doublePprice": 38000,
+          "strPcategory": "Smartphones",
+          "strPdescription": "iPhone 12 with A14 Bionic chip and Ceramic Shield front cover.",
+          "strPimageName": "ic_iphone_12",
+          "subDescription": "Reliable performance and durability.\n- 6.1-inch OLED display\n- MagSafe support\n- Water resistance (IP68)",
+          "arrImageNames": ["ic_iPhone_12_1", "ic_iPhone_12_2", "ic_iPhone_12_3", "ic_iPhone_12_4", "ic_iPhone_12_5"],
+          "objProductCatgory": "iphone12",
+          "categoryId": 101
+        },
+        {
+          "id": 10,
+          "strName": "iPhone 12 Mini",
+          "doublePprice": 34000,
+          "strPcategory": "Smartphones",
+          "strPdescription": "iPhone 12 Mini with 5.4-inch OLED display and dual cameras.",
+          "strPimageName": "ic_iphone_9",
+          "subDescription": "Small phone with full power.\n- Lightweight design\n- Super Retina XDR\n- Same performance as iPhone 12",
+          "arrImageNames": ["ic_iPhone_12 Mini_1", "ic_iPhone_12 Mini_2", "ic_iPhone_12 Mini_3", "ic_iPhone_12 Mini_4", "ic_iPhone_12 Mini_5"],
+          "objProductCatgory": "iphone12",
+          "categoryId": 101
+        },
+        {
+          "id": 11,
+          "strName": "iPhone 12 Pro",
+          "doublePprice": 63000,
+          "strPcategory": "Smartphones",
+          "strPdescription": "iPhone 12 Pro with LiDAR scanner and Pro camera system.",
+          "strPimageName": "ic_iphone_15_pro",
+          "subDescription": "Pro features with LiDAR tech.\n- Night mode portraits\n- Dolby Vision recording\n- Stainless steel design",
+          "arrImageNames": ["ic_iPhone_12_Pro_1", "ic_iPhone_12_Pro_2", "ic_iPhone_12_Pro_3", "ic_iPhone_12_Pro_4", "ic_iPhone_12_Pro_5"],
+          "objProductCatgory": "iphone12",
+          "categoryId": 101
+        },
+        {
+          "id": 12,
+          "strName": "iPhone 12 Pro Max",
+          "doublePprice": 70000,
+          "strPcategory": "Smartphones",
+          "strPdescription": "iPhone 12 Pro Max with 6.7-inch display and Dolby Vision HDR recording.",
+          "strPimageName": "ic_iphone_15_pro_max",
+          "subDescription": "Large screen with HDR video.\n- Sensor-shift stabilization\n- LiDAR powered AR\n- Super Retina XDR",
+          "arrImageNames": ["ic_iPhone_12_Pro_Max_1", "ic_iPhone_12_Pro_Max_2", "ic_iPhone_12_Pro_Max_3", "ic_iPhone_12_Pro_Max_4", "ic_iPhone_12_Pro_Max_5"],
+          "objProductCatgory": "iphone12",
+          "categoryId": 101
+        },
+        {
+          "id": 13,
+          "strName": "iPhone SE (3rd Gen)",
+          "doublePprice": 30000,
+          "strPcategory": "Smartphones",
+          "strPdescription": "iPhone SE (2022) with A15 chip and Touch ID in a compact design.",
+          "strPimageName": "ic_iphone_8",
+          "subDescription": "Affordable and powerful compact.\n- Touch ID security\n- Same chip as iPhone 13\n- Lightweight design",
+          "arrImageNames": ["ic_iPhone_SE_3rdGen_1", "ic_iPhone_SE_3rdGen_2", "ic_iPhone_SE_3rdGen_3", "ic_iPhone_SE_3rdGen_4", "ic_iPhone_SE_3rdGen_5"],
+          "objProductCatgory": "iphone12",
+          "categoryId":101
+        },
+        {
+          "id": 14,
+          "strName": "iPhone 11",
+          "doublePprice": 32000,
+          "strPcategory": "Smartphones",
+          "strPdescription": "iPhone 11 with 6.1-inch LCD display and ultra-wide dual camera.",
+          "strPimageName": "ic_iphone_11",
+          "subDescription": "Great camera on a budget.\n- Ultra-wide lens\n- Liquid Retina display\n- Strong battery life",
+          "arrImageNames": ["ic_iPhone_11_1", "ic_iPhone_11_2", "ic_iPhone_11_3", "ic_iPhone_11_4", "ic_iPhone_11_5"],
+          "objProductCatgory": "iphone12",
+          "categoryId":102
+
+        },
+        {
+          "id": 15,
+          "strName": "iPhone XR",
+          "doublePprice": 28000,
+          "strPcategory": "Smartphones",
+          "strPdescription": "iPhone XR with 6.1-inch Liquid Retina display and A12 Bionic chip.",
+          "strPimageName": "ic_iphone_10",
+          "subDescription": "Colorful design with solid performance.\n- Long-lasting battery\n- Face ID\n- Multiple color options",
+          "arrImageNames": ["ic_iPhone_12_XR_1", "ic_iPhone_12_XR_2", "ic_iPhone_12_XR_3", "ic_iPhone_12_XR_4", "ic_iPhone_12_XR_5"],
+          "objProductCatgory": "iphone12",
+          "categoryId":101
+
+          
+        }
+]
+
+
+

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Mcb-yl-HEV">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Splash View Controller-->
+        <scene sceneID="549-bx-Phm">
+            <objects>
+                <viewController id="Fbd-yZ-AU2" customClass="SplashViewController" customModule="Mobile_App" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="6Vz-mo-Iha">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_demo2ChatG" translatesAutoresizingMaskIntoConstraints="NO" id="PeI-AU-9CZ">
+                                <rect key="frame" x="46.666666666666657" y="276" width="300" height="300"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="300" id="VLl-UB-g9Z"/>
+                                    <constraint firstAttribute="height" constant="300" id="wiG-KX-Vkc"/>
+                                </constraints>
+                            </imageView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="pws-uq-bQ5"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="PeI-AU-9CZ" firstAttribute="centerY" secondItem="6Vz-mo-Iha" secondAttribute="centerY" id="Ki4-hl-pd5"/>
+                            <constraint firstItem="PeI-AU-9CZ" firstAttribute="centerX" secondItem="6Vz-mo-Iha" secondAttribute="centerX" id="TR1-cb-2pk"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="kAs-2v-mgX"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ln5-2J-Ke1" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1498.4732824427481" y="17.605633802816904"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="XW5-aE-HLz">
+            <objects>
+                <navigationController storyboardIdentifier="SplashLogo" automaticallyAdjustsScrollViewInsets="NO" id="Mcb-yl-HEV" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="Erc-Y0-QRD">
+                        <rect key="frame" x="0.0" y="118" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="Fbd-yZ-AU2" kind="relationship" relationship="rootViewController" id="ulZ-yT-k14"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="qcR-bY-9wS" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="571.75572519083971" y="17.605633802816904"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="ic_demo2ChatG" width="1024" height="1024"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

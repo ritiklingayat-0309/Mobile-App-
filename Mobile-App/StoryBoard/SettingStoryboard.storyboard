@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Setting View Controller-->
+        <scene sceneID="s0d-6b-0kx">
+            <objects>
+                <viewController storyboardIdentifier="SettingViewController" id="Y6W-OH-hqX" customClass="SettingViewController" customModule="Mobile_App" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Hq7-Wo-6XB">
+                                <rect key="frame" x="0.0" y="118" width="393" height="666"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <connections>
+                                    <outlet property="dataSource" destination="Y6W-OH-hqX" id="kmi-YB-Fsl"/>
+                                    <outlet property="delegate" destination="Y6W-OH-hqX" id="Ze7-hk-7U5"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="vDu-zF-Fre"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="bottom" secondItem="Hq7-Wo-6XB" secondAttribute="bottom" id="00V-Vl-MLz"/>
+                            <constraint firstItem="Hq7-Wo-6XB" firstAttribute="leading" secondItem="vDu-zF-Fre" secondAttribute="leading" id="N4T-pj-iw3"/>
+                            <constraint firstItem="Hq7-Wo-6XB" firstAttribute="top" secondItem="vDu-zF-Fre" secondAttribute="top" id="dtu-Xb-fjS"/>
+                            <constraint firstItem="vDu-zF-Fre" firstAttribute="trailing" secondItem="Hq7-Wo-6XB" secondAttribute="trailing" id="m85-J6-MCQ"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="settingtblview" destination="Hq7-Wo-6XB" id="GcI-Hg-fIr"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-740" y="-2"/>
+        </scene>
+        <!--Terms And Conditions View Controller-->
+        <scene sceneID="XTL-hk-073">
+            <objects>
+                <viewController storyboardIdentifier="TermsAndConditionsViewController" id="BRy-qo-61z" customClass="TermsAndConditionsViewController" customModule="Mobile_App" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8zt-gm-JiA">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="YEx-1E-Txm">
+                                <rect key="frame" x="16" y="134" width="361" height="702"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <string key="text">Terms and condition Mobihub app, you agree to follow the terms mentioned below.
+All the products listed in the app are subject to availability. Prices may change without prior notice. We make sure all product details are accurate, but we are not responsible for any errors in descriptions or pricing.
+When placing an order, please ensure that your information is correct. Once an order is confirmed, it cannot be cancelled or changed. In case of any issues, you can contact our support team.
+All payments made through the app are secure. We are not responsible for any issues caused by third-party payment services.
+Using our app means you accept these terms. If you do not agree with any part of them, please do not use the app.
+For any questions, contact us at support@Mobihub.com.
+</string>
+                                <color key="textColor" systemColor="labelColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Xs0-43-rCX"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="YEx-1E-Txm" firstAttribute="leading" secondItem="Xs0-43-rCX" secondAttribute="leading" constant="16" id="2Cf-xZ-Z8S"/>
+                            <constraint firstItem="YEx-1E-Txm" firstAttribute="top" secondItem="Xs0-43-rCX" secondAttribute="top" constant="16" id="59k-3W-bCe"/>
+                            <constraint firstAttribute="trailing" secondItem="YEx-1E-Txm" secondAttribute="trailing" constant="16" id="OvI-Gv-iRS"/>
+                            <constraint firstAttribute="bottom" secondItem="YEx-1E-Txm" secondAttribute="bottom" constant="16" id="yrI-gQ-nAf"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="uUX-px-6Js" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="58" y="-2"/>
+        </scene>
+        <!--Edit Profile View Controller-->
+        <scene sceneID="TTQ-Sg-rPH">
+            <objects>
+                <viewController storyboardIdentifier="EditProfileViewController" id="4z8-sB-Oj3" customClass="EditProfileViewController" customModule="Mobile_App" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="vxQ-S2-aQX">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="8ku-PG-CQf">
+                                <rect key="frame" x="0.0" y="118" width="393" height="666"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <string key="text">WELCOME TO EDIT PROFILELorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</string>
+                                <color key="textColor" systemColor="labelColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="5co-T9-6Ty"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="8ku-PG-CQf" firstAttribute="top" secondItem="5co-T9-6Ty" secondAttribute="top" id="5ot-ed-7hE"/>
+                            <constraint firstItem="5co-T9-6Ty" firstAttribute="trailing" secondItem="8ku-PG-CQf" secondAttribute="trailing" id="RO6-r0-eYI"/>
+                            <constraint firstItem="5co-T9-6Ty" firstAttribute="bottom" secondItem="8ku-PG-CQf" secondAttribute="bottom" id="YaZ-yW-KSq"/>
+                            <constraint firstItem="8ku-PG-CQf" firstAttribute="leading" secondItem="5co-T9-6Ty" secondAttribute="leading" id="wAz-fb-eCd"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="MIu-Be-NNH" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1494" y="11"/>
+        </scene>
+        <!--ContactUsViewController-->
+        <scene sceneID="ZlT-S0-BqY">
+            <objects>
+                <viewController storyboardIdentifier="ContactUsViewController" id="q9u-d7-sIa" userLabel="ContactUsViewController" customClass="ContactUsViewController" customModule="Mobile_App" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="3LT-Zl-048">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="L6D-lB-bJe">
+                                <rect key="frame" x="20" y="138" width="353" height="410"/>
+                                <subviews>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" restorationIdentifier="ContactUsViewController" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="User Name" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="So0-xe-3Lf">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="50"/>
+                                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="ybR-VY-6Ej"/>
+                                        </constraints>
+                                        <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits" returnKeyType="next"/>
+                                        <connections>
+                                            <outlet property="delegate" destination="q9u-d7-sIa" id="pBH-Cf-0dZ"/>
+                                        </connections>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Email ID" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="gYb-X5-FNE">
+                                        <rect key="frame" x="0.0" y="70" width="353" height="50"/>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="zRq-KO-lRr"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits" returnKeyType="next"/>
+                                        <connections>
+                                            <outlet property="delegate" destination="q9u-d7-sIa" id="qa7-is-fPj"/>
+                                        </connections>
+                                    </textField>
+                                    <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="h9W-oO-OYh">
+                                        <rect key="frame" x="0.0" y="140" width="353" height="200"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="200" id="vsi-ya-4XO"/>
+                                        </constraints>
+                                        <color key="textColor" systemColor="labelColor"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                        <connections>
+                                            <outlet property="delegate" destination="q9u-d7-sIa" id="c2a-gR-6PV"/>
+                                        </connections>
+                                    </textView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="IIx-jM-uXP">
+                                        <rect key="frame" x="0.0" y="360" width="353" height="50"/>
+                                        <color key="backgroundColor" name="AccentColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="M0N-SL-Ays"/>
+                                        </constraints>
+                                        <color key="tintColor" name="AccentColor"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Submit Message">
+                                            <color key="baseForegroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="submitMes:" destination="q9u-d7-sIa" eventType="touchUpInside" id="KbZ-Ht-wm2"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="h9W-oO-OYh" firstAttribute="top" secondItem="gYb-X5-FNE" secondAttribute="bottom" constant="20" id="TQi-Ld-aov"/>
+                                    <constraint firstItem="gYb-X5-FNE" firstAttribute="top" secondItem="So0-xe-3Lf" secondAttribute="bottom" constant="20" id="hua-TT-LYm"/>
+                                    <constraint firstItem="IIx-jM-uXP" firstAttribute="top" secondItem="h9W-oO-OYh" secondAttribute="bottom" constant="20" id="zwe-4a-rfY"/>
+                                </constraints>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Zwa-aI-rk9"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="L6D-lB-bJe" firstAttribute="top" secondItem="Zwa-aI-rk9" secondAttribute="top" constant="20" id="CIe-ba-oJ0"/>
+                            <constraint firstItem="L6D-lB-bJe" firstAttribute="leading" secondItem="Zwa-aI-rk9" secondAttribute="leading" constant="20" id="JIn-fl-zbg"/>
+                            <constraint firstItem="Zwa-aI-rk9" firstAttribute="trailing" secondItem="L6D-lB-bJe" secondAttribute="trailing" constant="20" id="JT3-UZ-CAF"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="cbtn" destination="IIx-jM-uXP" id="Rbh-aj-7Eh"/>
+                        <outlet property="cmaillbl" destination="gYb-X5-FNE" id="ARB-RO-S2h"/>
+                        <outlet property="ctextlbl" destination="h9W-oO-OYh" id="WLU-Qe-feS"/>
+                        <outlet property="cuserNamelbl" destination="So0-xe-3Lf" id="61J-du-tl2"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="kn3-dQ-GSM" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3158" y="11"/>
+        </scene>
+        <!--Privacy Policy View Controller-->
+        <scene sceneID="TLD-6h-FVg">
+            <objects>
+                <viewController storyboardIdentifier="PrivacyPolicyViewController" id="fZc-oe-FZO" customClass="PrivacyPolicyViewController" customModule="Mobile_App" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="NsI-66-Ros">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" restorationIdentifier="PrivacyPolicyViewController" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="3gL-TD-S9L">
+                                <rect key="frame" x="16" y="134" width="361" height="702"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <string key="text">   privacy policy       obihub we respect your privacy and are committed to protecting your personal information. When you use our app, we may collect basic details such as your name, email, phone number, and delivery address to help procrders and provide customer support.
+We do not sell or share your personal information with third-party advertisers. All payment information is handled securely through trusted payment gateways. Your data is stored safely and only used to improve your shopping experience.
+By using GlobeGadget, you agree to the collection and use of your information as described in this policy. If you have any questions or concerns, feel free to contact us at support@Mobihub.com
+</string>
+                                <color key="textColor" systemColor="labelColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="gfp-ez-4tV"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="3gL-TD-S9L" firstAttribute="leading" secondItem="gfp-ez-4tV" secondAttribute="leading" constant="16" id="Kzs-Aw-ng7"/>
+                            <constraint firstAttribute="trailing" secondItem="3gL-TD-S9L" secondAttribute="trailing" constant="16" id="MCR-Fa-7td"/>
+                            <constraint firstItem="3gL-TD-S9L" firstAttribute="top" secondItem="gfp-ez-4tV" secondAttribute="top" constant="16" id="Ut2-wQ-ylY"/>
+                            <constraint firstAttribute="bottom" secondItem="3gL-TD-S9L" secondAttribute="bottom" constant="16" id="uzX-TM-xNv"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Nei-YB-rjD" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2488" y="-2"/>
+        </scene>
+        <!--WebView_Privacy_Policy-->
+        <scene sceneID="OzS-zU-gr0">
+            <objects>
+                <viewController storyboardIdentifier="WebViewViewController" id="qqJ-ew-zGG" userLabel="WebView_Privacy_Policy" customClass="WebViewViewController" customModule="Mobile_App" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="RCJ-aK-Vk3">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <wkWebView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="FFY-uv-QxG">
+                                <rect key="frame" x="0.0" y="118" width="393" height="666"/>
+                                <color key="backgroundColor" red="0.36078431370000003" green="0.38823529410000002" blue="0.4039215686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <wkWebViewConfiguration key="configuration">
+                                    <audiovisualMediaTypes key="mediaTypesRequiringUserActionForPlayback" none="YES"/>
+                                    <wkPreferences key="preferences"/>
+                                </wkWebViewConfiguration>
+                            </wkWebView>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="1uz-kf-sIp">
+                                <rect key="frame" x="171.66666666666666" y="401" width="50" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="50" id="fpH-zq-AKN"/>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="mYg-se-En4"/>
+                                </constraints>
+                                <color key="color" name="AccentColor"/>
+                            </activityIndicatorView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="tIU-Qb-5uv"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="FFY-uv-QxG" firstAttribute="top" secondItem="tIU-Qb-5uv" secondAttribute="top" id="CHc-hg-0TK"/>
+                            <constraint firstItem="tIU-Qb-5uv" firstAttribute="bottom" secondItem="FFY-uv-QxG" secondAttribute="bottom" id="De2-kM-QZj"/>
+                            <constraint firstItem="FFY-uv-QxG" firstAttribute="leading" secondItem="tIU-Qb-5uv" secondAttribute="leading" id="EnG-un-GeS"/>
+                            <constraint firstItem="tIU-Qb-5uv" firstAttribute="trailing" secondItem="FFY-uv-QxG" secondAttribute="trailing" id="s2f-jY-HdU"/>
+                            <constraint firstItem="1uz-kf-sIp" firstAttribute="centerX" secondItem="RCJ-aK-Vk3" secondAttribute="centerX" id="xqY-Rt-z9r"/>
+                            <constraint firstItem="1uz-kf-sIp" firstAttribute="centerY" secondItem="RCJ-aK-Vk3" secondAttribute="centerY" id="z1a-zX-dbL"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="activityIndicator" destination="1uz-kf-sIp" id="n7T-9a-1TG"/>
+                        <outlet property="webView" destination="FFY-uv-QxG" id="3UH-xe-KYf"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="cpc-0S-5wM" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-4575" y="31"/>
+        </scene>
+        <!--Wish List View Controller-->
+        <scene sceneID="3PW-Yq-rav">
+            <objects>
+                <viewController storyboardIdentifier="WishListViewController" id="NCo-Om-ILe" customClass="WishListViewController" customModule="Mobile_App" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="zJJ-Ws-3df">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="5O8-yT-mM9">
+                                <rect key="frame" x="0.0" y="118" width="393" height="666"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <string key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</string>
+                                <color key="textColor" systemColor="labelColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="LLf-eI-TFP"/>
+                        <constraints>
+                            <constraint firstItem="5O8-yT-mM9" firstAttribute="top" secondItem="LLf-eI-TFP" secondAttribute="top" id="1x3-2M-vlX"/>
+                            <constraint firstItem="5O8-yT-mM9" firstAttribute="leading" secondItem="LLf-eI-TFP" secondAttribute="leading" id="atv-VR-x0K"/>
+                            <constraint firstItem="LLf-eI-TFP" firstAttribute="bottom" secondItem="5O8-yT-mM9" secondAttribute="bottom" id="bwq-Fx-u66"/>
+                            <constraint firstItem="LLf-eI-TFP" firstAttribute="trailing" secondItem="5O8-yT-mM9" secondAttribute="trailing" id="uKh-B3-XqY"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="adk-Tr-kH4" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1410" y="11"/>
+        </scene>
+        <!--About View Controller-->
+        <scene sceneID="9Fe-EY-6cw">
+            <objects>
+                <viewController storyboardIdentifier="AboutViewController" id="BYm-c1-tPW" customClass="AboutViewController" customModule="Mobile_App" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="OJh-jh-9sL">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" editable="NO" textAlignment="natural" selectable="NO" translatesAutoresizingMaskIntoConstraints="NO" id="j0M-q4-j7I">
+                                <rect key="frame" x="16" y="134" width="361" height="666"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <string key="text">Welcome to ABOUT PAGE– Your Global Apple Destination!
+At GlobeGadget, we believe in bringing the finest Apple technology right to your fingertips. Whether you’re searching for the latest iPhone, exploring top-tier Apple accessories, or upgrading your digital lifestyle — we’ve got you covered.
+Founded with a passion for innovation and quality, Mobihub is your trusted source for genuine Apple products. We’re not just an online store — we’re a community of Apple enthusiasts dedicated to providing:
+💎 Authentic, high-quality products
+
+
+⚡ Fast and secure delivery
+
+
+💬 Responsive customer support
+
+
+🔄 Easy return and exchange policy
+
+
+Our vision is to make premium Apple devices accessible to everyone, everywhere — with a seamless shopping experience that matches the elegance of the products we sell.
+Join the GlobeGadget family and experience the future — one Apple product at a time.
+</string>
+                                <color key="textColor" systemColor="labelColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                            </textView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="dGg-f1-T1b"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="j0M-q4-j7I" firstAttribute="top" secondItem="dGg-f1-T1b" secondAttribute="top" constant="16" id="7Ip-VK-Ee2"/>
+                            <constraint firstItem="j0M-q4-j7I" firstAttribute="leading" secondItem="dGg-f1-T1b" secondAttribute="leading" constant="16" id="I4h-FL-eL3"/>
+                            <constraint firstItem="j0M-q4-j7I" firstAttribute="bottom" secondItem="dGg-f1-T1b" secondAttribute="bottom" constant="16" id="OqX-g9-YYl"/>
+                            <constraint firstAttribute="trailing" secondItem="j0M-q4-j7I" secondAttribute="trailing" constant="16" id="iIQ-bD-7C1"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="guJ-Vu-K35" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="781" y="11"/>
+        </scene>
+    </scenes>
+    <resources>
+        <namedColor name="AccentColor">
+            <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
