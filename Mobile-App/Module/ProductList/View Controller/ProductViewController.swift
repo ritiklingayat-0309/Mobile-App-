@@ -62,33 +62,32 @@ class ProductViewController: UIViewController {
         }
         else {
             self.title = "Product List"
-        
-                    APICalls.getData(from: "https://mocki.io/v1/fc56ef16-0f56-43d2-a5ae-6711b23b7d0d") { [weak self] (products: [Product]) in
-                        guard let self = self else { return }
-                        DispatchQueue.main.async {
-                            self.arrProductList = products
-                            self.filterarrList = products
-                            if let dict = Product.convertToArrayOfDictionaries(products) {
-                                UserDefaults.standard.set(dict, forKey: "ProductList")
-                                UserDefaults.standard.synchronize()
-                            }
-                            self.updateWishlistData()
-                            self.tblview.reloadData()
-                        }
+            
+            APICalls.getData(from: "https://mocki.io/v1/fc56ef16-0f56-43d2-a5ae-6711b23b7d0d") { [weak self] (products: [Product]) in
+                guard let self = self else { return }
+                DispatchQueue.main.async {
+                    self.arrProductList = products
+                    self.filterarrList = products
+                    if let dict = Product.convertToArrayOfDictionaries(products) {
+                        UserDefaults.standard.set(dict, forKey: "ProductList")
+                        UserDefaults.standard.synchronize()
                     }
-       
-                   APICalls.getData(from: "https://mocki.io/v1/b4e1cf83-b55e-417d-8d65-478f97c37450") { [weak self] (categories: [CategoryModel]) in
-                       guard let self = self else { return }
-                       DispatchQueue.main.async {
-                           self.arrCategoryList = categories
-                           if let dictArray = try? JSONEncoder().encode(categories) {
-                               UserDefaults.standard.set(dictArray, forKey: "CategoryList")
-                               UserDefaults.standard.synchronize()
-                           }
-                           self.colView.reloadData()
-                       }
-                   }
-         
+                    self.updateWishlistData()
+                    self.tblview.reloadData()
+                }
+            }
+            
+            APICalls.getData(from: "https://mocki.io/v1/b4e1cf83-b55e-417d-8d65-478f97c37450") { [weak self] (categories: [CategoryModel]) in
+                guard let self = self else { return }
+                DispatchQueue.main.async {
+                    self.arrCategoryList = categories
+                    if let dictArray = try? JSONEncoder().encode(categories) {
+                        UserDefaults.standard.set(dictArray, forKey: "CategoryList")
+                        UserDefaults.standard.synchronize()
+                    }
+                    self.colView.reloadData()
+                }
+            }
             
             lblEmptyWishlist.isHidden = true
             self.navigationItem.hidesBackButton = true
@@ -97,7 +96,7 @@ class ProductViewController: UIViewController {
             updateWishlistData()
             tblview.reloadData()
         }
-   
+        
         tblview.delegate = self
         tblview.dataSource = self
         tblview.register(UINib(nibName: "ProductTableViewCell", bundle: nil), forCellReuseIdentifier: "ProductTableViewCell")
@@ -116,7 +115,7 @@ class ProductViewController: UIViewController {
             }
         }
     }
-
+    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         if objRedirect == .WishList {
@@ -160,10 +159,6 @@ class ProductViewController: UIViewController {
             lblQuantity.isHidden = totalQuantity == 0
         }
     }
-
-    
-    
-    
 }
 
 

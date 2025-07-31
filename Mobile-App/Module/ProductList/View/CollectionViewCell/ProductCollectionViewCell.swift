@@ -12,9 +12,6 @@ class ProductCollectionViewCell: UICollectionViewCell {
 
     override func awakeFromNib() {
         super.awakeFromNib()
-        // Initialization code
-//        catTitleLbl.layer.cornerRadius = 10
-//        catTitleLbl.clipsToBounds = true
         self.styleCell()
     }
     

@@ -43,4 +43,18 @@ class AddressTableViewCell: UITableViewCell {
         print("delete button click")
         deleteBtnClick()
     }
+    
+    func configCell(address : Address)
+    {
+        firstNamelbl.text = "First Name: \(address.strFirstName ?? "")"
+        lastNamelbl.text = "Last Name: \(address.strLastName ?? "")"
+        emaillbl.text = "Email: \(address.strEmail ?? "")"
+        moblilnolbl.text = "Mobile: \(address.strMobile ?? "")"
+        doblbl.text = "Age :\(address.strDOB ?? 0 )"
+        statelbl.text = "State: \(address.strState ?? "")"
+        citylbl.text = "City: \(address.strCity ?? "")"
+        add1lbl.text = "Address 1: \(address.strAddress1 ?? "")"
+        add2lbl.text = "Address 2: \(address.strAddress2 ?? "")"
+        pincodelbl.text = "Pincode: \(address.strPinCode ?? 0)"
+    }
 }

@@ -33,16 +33,7 @@ extension AddressViewController: UITableViewDelegate, UITableViewDataSource
         }
         
         let obj = arrAddressList[indexPath.row]
-        cell.firstNamelbl.text = "First Name: \(obj.strFirstName ?? "")"
-        cell.lastNamelbl.text = "Last Name: \(obj.strLastName ?? "")"
-        cell.emaillbl.text = "Email: \(obj.strEmail ?? "")"
-        cell.moblilnolbl.text = "Mobile: \(obj.strMobile ?? "")"
-        cell.doblbl.text = "Age :\(obj.strDOB ?? 0 )"
-        cell.statelbl.text = "State: \(obj.strState ?? "")"
-        cell.citylbl.text = "City: \(obj.strCity ?? "")"
-        cell.add1lbl.text = "Address 1: \(obj.strAddress1 ?? "")"
-        cell.add2lbl.text = "Address 2: \(obj.strAddress2 ?? "")"
-        cell.pincodelbl.text = "Pincode: \(obj.strPinCode ?? 0)"
+        cell.configCell(address: obj)
         return cell
     }
 }

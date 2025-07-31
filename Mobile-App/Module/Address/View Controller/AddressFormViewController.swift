@@ -10,11 +10,11 @@ import UIKit
 class AddressFormViewController: UIViewController {
     
     var selectedState: String?
-        var selectedCity: String?
-        var isSelectingState = true
-        let stateList = Address.stateList
-        var cityList: [String] = []
-        let pickerView = UIPickerView()
+    var selectedCity: String?
+    var isSelectingState = true
+    let stateList = Address.stateList
+    var cityList: [String] = []
+    let pickerView = UIPickerView()
     
     @IBOutlet weak var firstNametxt: UITextField!
     @IBOutlet weak var lastNametxt: UITextField!
@@ -35,7 +35,7 @@ class AddressFormViewController: UIViewController {
     var addressIndex: Int?
     
     
-
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -43,12 +43,8 @@ class AddressFormViewController: UIViewController {
         pickerView.dataSource = self
         statetxt.delegate = self
         citytxt.delegate = self
-               
         statetxt.inputView = pickerView
         citytxt.inputView = pickerView
-        
-        
-
         self.title = "Add Address"
         firstNametxt.setPadding(left: 10, right: 10)
         lastNametxt.setPadding(left: 10, right: 10)
@@ -60,7 +56,6 @@ class AddressFormViewController: UIViewController {
         Address1txt.setPadding(left: 10, right: 10)
         Address2.setPadding(left: 10, right: 10)
         pincodetxt.setPadding(left: 10, right: 10)
-        
         firstNametxt.design()
         lastNametxt.design()
         emailtxt.design()
@@ -72,7 +67,7 @@ class AddressFormViewController: UIViewController {
         Address2.design()
         pincodetxt.design()
         scrollView.contentSize = CGSize(width: view.frame.width, height: 2000)
-    
+        
         if let address = editableAddress {
             firstNametxt.text = address.strFirstName
             lastNametxt.text = address.strLastName
@@ -80,29 +75,27 @@ class AddressFormViewController: UIViewController {
             mobletxt.text = address.strMobile
             
             if let dob = address.strDOB {
-                    dobtxt.text = "\(dob)"
-                }
-        
+                dobtxt.text = "\(dob)"
+            }
+            
             statetxt.text = address.strState
             citytxt.text = address.strCity
             Address1txt.text = address.strAddress1
             Address2.text = address.strAddress2
             if let pinCode = address.strPinCode {
-                   pincodetxt.text = "\(pinCode)"
-               }
+                pincodetxt.text = "\(pinCode)"
+            }
             submitbtn.setTitle("Update Address", for: .normal)
             self.title = "Update Addresss"
         }
         submitbtn.layer.cornerRadius = 8.0
-        
     }
     
-    @IBAction func submitbtnClick(_ sender: Any)
-    {
+    @IBAction func submitbtnClick(_ sender: Any) {
         if let errorMessage = validateForm() {
-                UIAlertController.showAlert(title: "Error", message: errorMessage, viewController: self)
-                return
-            }
+            UIAlertController.showAlert(title: "Error", message: errorMessage, viewController: self)
+            return
+        }
         
         if editableAddress != nil {
             editableAddress?.strFirstName = firstNametxt.text ?? ""
@@ -119,12 +112,14 @@ class AddressFormViewController: UIViewController {
         else {
             
             let obj = Address(strFirstName: firstNametxt.text ?? "", strLastName: lastNametxt.text ?? "", strEmail: emailtxt.text ?? "", strDOB: Int(dobtxt.text ?? "") ?? 0, strState: statetxt.text ?? "", strCity: citytxt.text ?? "", strAddress1: Address1txt.text ?? "", strAddress2: Address2.text ?? "", strPinCode: Int(pincodetxt.text ?? "") ?? 0, strMobile: mobletxt.text ?? "")
-                arrAddressList.append(obj)
+            arrAddressList.append(obj)
         }
         self.navigationController?.popViewController(animated: true)
     }
     
     func validateForm() -> String? {
+        
+        let email = emailtxt.text ?? ""
         if (firstNametxt.text ?? "").isEmpty {
             return "Please enter your first name."
         }
@@ -134,8 +129,17 @@ class AddressFormViewController: UIViewController {
         if (emailtxt.text ?? "").isEmpty {
             return "Please enter your email."
         }
+        if !email.isValidEmail {
+            return "Please enter a valid email address."
+        }
         if (mobletxt.text ?? "").isEmpty {
             return "Please enter your mobile number."
+        }
+        if Int(mobletxt.text ?? "") == nil {
+            return "Mobile Number must be a number."
+        }
+        if mobletxt.text?.count != 10 {
+            return "Mobile Number must be exactly 10 digits."
         }
         if (dobtxt.text ?? "").isEmpty {
             return "Please enter your Age ."
@@ -161,17 +165,20 @@ class AddressFormViewController: UIViewController {
         if Int(pincodetxt.text ?? "") == nil {
             return " pin code must be a number."
         }
+        if pincodetxt.text?.count != 6 {
+            return "Pin Code must be exactly 6 digits."
+        }
         return nil
     }
 }
 
 extension AddressFormViewController: UITextFieldDelegate {
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
-            if textField == statetxt || textField == citytxt {
-                return false // block typing
-            }
-            return true
+        if textField == statetxt || textField == citytxt {
+            return false // block typing
         }
+        return true
+    }
     
     func textFieldDidBeginEditing(_ textField: UITextField) {
         if textField == statetxt {

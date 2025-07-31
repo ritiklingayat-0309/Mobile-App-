@@ -44,7 +44,16 @@ class ContactUsViewController: UIViewController {
             UIAlertController.showAlert(title: "Error", message: "Enter Name",viewController :self)
         } else if(mail.isEmpty) {
             UIAlertController.showAlert(title: "Error", message: "Enter Mail",viewController :self)
-        } else if(meassage.isEmpty) {
+        }
+        if !mail.isValidEmail {
+            UIAlertController.showAlert(
+                title: "Invalid Email",
+                message: "Please enter a valid email address.",
+                viewController: self
+            )
+            return
+        }
+        else if(meassage.isEmpty) {
             UIAlertController.showAlert(title: "Error", message: "Enter Message",viewController :self)
         }
         else {

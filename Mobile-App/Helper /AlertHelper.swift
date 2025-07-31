@@ -10,7 +10,7 @@ import UIKit
 import Foundation
 import UIKit
 
-//common alert 
+//common alert
 extension UIAlertController {
     class func showAlert(title: String, message: String, viewController: UIViewController) {
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
@@ -18,7 +18,6 @@ extension UIAlertController {
         alert.addAction(UIAlertAction(title: "Ok", style: .default, handler: {_ in
             
         }))
-        
         viewController.present(alert, animated: true)
     }
 }
@@ -48,4 +47,21 @@ extension UIView {
         self.clipsToBounds = true
     }
 }
+
+//for email and password validation
+extension String {
+    var isValidPassword: Bool {
+        let passwordRegex = #"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[\W_]).{8,}$"#
+        let passwordPredicate = NSPredicate(format: "SELF MATCHES %@", passwordRegex)
+        return passwordPredicate.evaluate(with: self)
+    }
+    
+    var isValidEmail: Bool {
+        let emailRegEx = #"^[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"#
+        let emailPredicate = NSPredicate(format: "SELF MATCHES %@", emailRegEx)
+        return emailPredicate.evaluate(with: self)
+    }
+}
+
+
 

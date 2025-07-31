@@ -6,7 +6,6 @@
 //
 
 import Foundation
-
 import UIKit
 
 extension ProductViewController : UICollectionViewDelegate, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
@@ -30,7 +29,6 @@ extension ProductViewController : UICollectionViewDelegate, UICollectionViewData
     }
     
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        print("clijdljfldjfl")
         indexSelectedCategory = indexPath.item
         if ProductCategory.allCases[indexPath.item] == .all {
             filterarrList = arrProductList

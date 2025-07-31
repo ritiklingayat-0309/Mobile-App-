@@ -43,19 +43,7 @@ class UserLoginViewController: UIViewController {
             self.navigationController?.pushViewController(secondVC, animated: true)
         }
     }
-    
-    func isValidPassword(_ password: String) -> Bool {
-        let passwordRegex = #"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[\W_]).{8,}$"#
-        let passwordPredicate = NSPredicate(format: "SELF MATCHES %@", passwordRegex)
-        return passwordPredicate.evaluate(with: password)
-    }
-    
-    func isValidEmail(_ email: String) -> Bool {
-        let emailRegEx = #"^[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"#
-        let emailPredicate = NSPredicate(format: "SELF MATCHES %@", emailRegEx)
-        return emailPredicate.evaluate(with: email)
-    }
-    
+ 
     @IBAction func forgetBtnClick(_ sender: Any) {
         // Create alert controller
         let alertController = UIAlertController(title: "Forgot Password", message: "Enter your registered email", preferredStyle: .alert)
@@ -80,34 +68,35 @@ class UserLoginViewController: UIViewController {
     @IBAction func loginBtnClick(_ sender: Any) {
         let email = emailtxt.text ?? ""
         let pass = passtxt.text ?? ""
-        
+        print(email)
+        print(pass)
         if email.isEmpty {
             //create extention for alert
             UIAlertController.showAlert(title: "Error", message: "Enter Email", viewController: self)
         }
-        if !isValidEmail(email) {
-            UIAlertController.showAlert(
-                title: "Invalid Email",
-                message: "Please enter a valid email address.",
-                viewController: self
-            )
-            return
-        }
+        if !email.isValidEmail {
+                UIAlertController.showAlert(
+                    title: "Invalid Email",
+                    message: "Please enter a valid email address.",
+                    viewController: self
+                )
+                return
+            }
         if pass.isEmpty {
             UIAlertController.showAlert(title: "Error", message: "Enter password", viewController: self)
         }
-        if !isValidPassword(pass) {
-            UIAlertController.showAlert(
-                title: "Invalid Password",
-                message: """
-                        Password must be at least 8 characters long,
-                        contain at least 1 uppercase letter,
-                        1 lowercase letter, 1 number, and 1 special character.
-                        """,
-                viewController: self
-            )
-            return
-        }
+        if !pass.isValidPassword {
+               UIAlertController.showAlert(
+                   title: "Invalid Password",
+                   message: """
+                           Password must be at least 8 characters long,
+                           contain at least 1 uppercase letter,
+                           1 lowercase letter, 1 number, and 1 special character.
+                           """,
+                   viewController: self
+               )
+               return
+           }
         KeychainHelper.save(key: "LoginStatus", value: "true")
         if KeychainHelper.get(key: "LoginStatus") == "true" {
             let storyboard = UIStoryboard(
