@@ -74,17 +74,40 @@ class UserRegistrationViewController: UIViewController {
         alert.addAction(ok)
         alert.addAction(cancel)
         self.present(alert, animated: true, completion: nil)
-        
-        
     }
+    func fetchAllUsersFromCoreData() {
+        guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return }
+        let context = appDelegate.persistentContainer.viewContext
+        let fetchRequest = NSFetchRequest<NSManagedObject>(entityName: "User_Registration")
+
+        do {
+            let users = try context.fetch(fetchRequest)
+            print("🔍 Total users found: \(users.count)")
+            
+            for (index, user) in users.enumerated() {
+                let username = user.value(forKey: "username") as? String ?? "No Name"
+                let email = user.value(forKey: "email") as? String ?? "No Email"
+                let password = user.value(forKey: "password") as? String ?? "No Password"
+                let dob = user.value(forKey: "dob") as? String ?? "No DOB"
+                let imageData = user.value(forKey: "profileImage") as? Data
+                
+                print("""
+                    📄 User \(index + 1):
+                    Username: \(username)
+                    Email: \(email)
+                    Password: \(password)
+                    DOB: \(dob)
+                    Image: \(imageData != nil ? "✅ Exists" : "❌ Not found")
+                    """)
+            }
+        } catch {
+            print("❌ Failed to fetch users: \(error.localizedDescription)")
+        }
+    }
+
     
     @IBAction func submitDateClick(_ sender: Any) {
-        //        datapic.isHidden = true
-        //        btnSubmitData.isHidden = true
-        //        let formatter = DateFormatter()
-        //        formatter.dateFormat = "dd/MM/yyyy"
-        //        let selectedDate = formatter.string(from: datapic.date)
-        //        lblDob.text = "\(selectedDate)"
+        
     }
     
     //tuch up inside method for validataion
@@ -95,23 +118,6 @@ class UserRegistrationViewController: UIViewController {
         let password = userPassTxt.text ?? ""
         let confirmPassword = userConfimPasstxt.text ?? ""
         
-        guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return }
-        let context = appDelegate.persistentContainer.viewContext
-        let user = NSEntityDescription.insertNewObject(forEntityName: "User_Registration", into: context)
-        user.setValue(username, forKey: "username")
-        user.setValue(email, forKey: "email")
-        user.setValue(password, forKey: "password")
-        user.setValue(lblDob.text ?? "", forKey: "dob")
-        // Convert UIImage to Data
-        if let image = imgView.image, let imageData = image.jpegData(compressionQuality: 0.8) {
-            user.setValue(imageData, forKey: "profileImage")
-        }
-        do {
-            try context.save()
-            print("✅ User registered successfully with image.")
-        } catch {
-            print("❌ Failed to save user: \(error.localizedDescription)")
-        }
         
         //apply validation
         if username.isEmpty {
@@ -152,6 +158,40 @@ class UserRegistrationViewController: UIViewController {
                 UIAlertController.showAlert(title: "Passwords Do Not Match", message: "password and confirm password fields must be same, Please try again", viewController: self)
             }
             else {
+                
+                guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return }
+                let context = appDelegate.persistentContainer.viewContext
+                let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: "User_Registration")
+                fetchRequest.predicate = NSPredicate(format: "email == %@", email)
+                do {
+                    let existingUsers = try context.fetch(fetchRequest)
+                    if !existingUsers.isEmpty {
+                        UIAlertController.showAlert(title: "Email Exists", message: "This email is already registered.", viewController: self)
+                        return
+                    }
+                } catch {
+                    print(" Error checking existing email: \(error)")
+                }
+                
+                let user = NSEntityDescription.insertNewObject(forEntityName: "User_Registration", into: context)
+                user.setValue(username, forKey: "username")
+                user.setValue(email, forKey: "email")
+                user.setValue(password, forKey: "password")
+                user.setValue(lblDob.text ?? "", forKey: "dob")
+                // Convert UIImage to Data
+                if let image = imgView.image, let imageData = image.jpegData(compressionQuality: 0.8) {
+                    user.setValue(imageData, forKey: "profileImage")
+                }
+                do {
+                    try context.save()
+                    print("✅ User registered successfully with image.")
+                    fetchAllUsersFromCoreData()
+                } catch {
+                    print("❌ Failed to save user: \(error.localizedDescription)")
+                    UIAlertController.showAlert(title: "Error", message: "Something went wrong while saving.", viewController: self)
+                }
+                
+                
                 self.title = "Registration"
                 self.navigationItem.hidesBackButton = false
                 self.navigationController?.navigationBar.isHidden = false

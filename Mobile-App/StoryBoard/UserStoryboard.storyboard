@@ -20,7 +20,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="5qn-MO-BMC">
-                                <rect key="frame" x="20" y="190" width="353" height="330"/>
+                                <rect key="frame" x="20" y="220" width="353" height="330"/>
                                 <subviews>
                                     <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="User Name" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="ahW-KX-swx" colorLabel="IBBuiltInLabel-Red">
                                         <rect key="frame" x="0.0" y="0.0" width="353" height="50"/>
@@ -124,7 +124,7 @@
                                 <color key="tintColor" name="AccentColor"/>
                             </stackView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XGQ-am-J14">
-                                <rect key="frame" x="20" y="550" width="353" height="50"/>
+                                <rect key="frame" x="20" y="580" width="353" height="50"/>
                                 <color key="backgroundColor" name="AccentColor"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="50" id="Y7R-7H-W5Y"/>
@@ -139,7 +139,7 @@
                                 </connections>
                             </button>
                             <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="person.crop.square.badge.camera.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="4vW-xm-LJY">
-                                <rect key="frame" x="146.66666666666666" y="71.666666666666657" width="103.66666666666666" height="99.666666666666686"/>
+                                <rect key="frame" x="146.66666666666666" y="101.66666666666666" width="103.66666666666666" height="99.666666666666686"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="100" id="28P-Hk-teI"/>
                                     <constraint firstAttribute="height" constant="100" id="7na-XW-FfZ"/>
@@ -151,7 +151,7 @@
                         <constraints>
                             <constraint firstItem="4vW-xm-LJY" firstAttribute="centerX" secondItem="3XM-cr-NfD" secondAttribute="centerX" id="3C3-FD-g2O"/>
                             <constraint firstItem="5qn-MO-BMC" firstAttribute="top" secondItem="4vW-xm-LJY" secondAttribute="bottom" constant="20" id="C7n-Qb-Db2"/>
-                            <constraint firstItem="4vW-xm-LJY" firstAttribute="top" secondItem="3XM-cr-NfD" secondAttribute="top" constant="70" id="Egl-gH-S0Z"/>
+                            <constraint firstItem="4vW-xm-LJY" firstAttribute="top" secondItem="3XM-cr-NfD" secondAttribute="top" constant="100" id="Egl-gH-S0Z"/>
                             <constraint firstAttribute="trailing" secondItem="XGQ-am-J14" secondAttribute="trailing" constant="20" id="POc-C0-9Yp"/>
                             <constraint firstItem="XGQ-am-J14" firstAttribute="leading" secondItem="3u4-gF-nZ5" secondAttribute="leading" constant="20" id="V9K-34-yZw"/>
                             <constraint firstItem="3u4-gF-nZ5" firstAttribute="trailing" secondItem="5qn-MO-BMC" secondAttribute="trailing" constant="20" id="kE2-ap-zsc"/>
@@ -205,13 +205,13 @@
                                     <constraint firstAttribute="height" constant="50" id="NXI-IG-ilf"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" secureTextEntry="YES"/>
                                 <connections>
                                     <outlet property="delegate" destination="1A7-hs-aPs" id="c3u-73-uEb"/>
                                 </connections>
                             </textField>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NW7-Ld-aMv">
-                                <rect key="frame" x="250" y="455" width="123" height="50"/>
+                                <rect key="frame" x="250" y="445" width="123" height="50"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="50" id="QIi-yB-Wkx"/>
                                 </constraints>
@@ -223,7 +223,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="95D-ar-va2">
-                                <rect key="frame" x="20" y="525" width="353" height="50"/>
+                                <rect key="frame" x="20" y="505" width="353" height="50"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="50" id="ED9-FN-SZI"/>
                                 </constraints>
@@ -233,7 +233,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="A2m-V8-xjW">
-                                <rect key="frame" x="20" y="595" width="353" height="50"/>
+                                <rect key="frame" x="20" y="575" width="353" height="50"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="50" id="yXm-h8-Hcd"/>
                                 </constraints>
@@ -259,8 +259,8 @@
                             <constraint firstItem="iX6-Tu-7Tn" firstAttribute="top" secondItem="rpY-wB-Wld" secondAttribute="top" constant="315" id="gkz-oy-2W0"/>
                             <constraint firstItem="95D-ar-va2" firstAttribute="leading" secondItem="kTp-Zz-ku4" secondAttribute="leading" constant="20" id="haJ-hl-Em7"/>
                             <constraint firstItem="iX6-Tu-7Tn" firstAttribute="centerX" secondItem="IKp-TH-vFN" secondAttribute="centerX" id="hbv-RX-7h4"/>
-                            <constraint firstItem="NW7-Ld-aMv" firstAttribute="top" secondItem="AbN-Fj-mqJ" secondAttribute="bottom" constant="20" id="iRk-Vz-ANk"/>
-                            <constraint firstItem="95D-ar-va2" firstAttribute="top" secondItem="NW7-Ld-aMv" secondAttribute="bottom" constant="20" id="jBQ-k2-0DD"/>
+                            <constraint firstItem="NW7-Ld-aMv" firstAttribute="top" secondItem="AbN-Fj-mqJ" secondAttribute="bottom" constant="10" id="iRk-Vz-ANk"/>
+                            <constraint firstItem="95D-ar-va2" firstAttribute="top" secondItem="NW7-Ld-aMv" secondAttribute="bottom" constant="10" id="jBQ-k2-0DD"/>
                             <constraint firstItem="kTp-Zz-ku4" firstAttribute="trailing" secondItem="95D-ar-va2" secondAttribute="trailing" constant="20" id="vyG-Nf-0er"/>
                             <constraint firstItem="iX6-Tu-7Tn" firstAttribute="top" secondItem="IKp-TH-vFN" secondAttribute="bottom" constant="30" id="wEz-4N-GAZ"/>
                             <constraint firstItem="NW7-Ld-aMv" firstAttribute="trailing" secondItem="AbN-Fj-mqJ" secondAttribute="trailing" id="zvr-cP-lVJ"/>

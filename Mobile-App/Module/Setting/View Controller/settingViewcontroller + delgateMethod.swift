@@ -7,12 +7,39 @@
 
 import Foundation
 import UIKit
+import CoreData
 
 
 //for wishlist data
 var arrWishList : [Product] = []
 
 extension SettingViewController: UITableViewDelegate {
+    
+    override open func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        if isUserLoggedIn(), let image = fetchUserProfileImage() {
+            let resizedImage = image.resize(to: CGSize(width: 32, height: 32))?.circleMasked()
+            
+            let imageView = UIImageView(image: resizedImage)
+            imageView.contentMode = .scaleAspectFit
+            imageView.clipsToBounds = true
+            imageView.isUserInteractionEnabled = true
+            
+            let tapGesture = UITapGestureRecognizer(target: self, action: #selector(showUserProfile))
+            imageView.addGestureRecognizer(tapGesture)
+            
+            let barButtonItem = UIBarButtonItem(customView: imageView)
+            navigationItem.rightBarButtonItem = barButtonItem
+        } else {
+            navigationItem.rightBarButtonItem = UIBarButtonItem(
+                title: "Login",
+                style: .plain,
+                target: self,
+                action: #selector(showLoginScreen)
+            )
+        }
+    }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         
@@ -102,6 +129,45 @@ extension SettingViewController: UITableViewDelegate {
         // Present alert
         self.present(alert, animated: true)
     }
+    
+    func isUserLoggedIn() -> Bool {
+        let status = KeychainHelper.get(key: "LoginStatus")
+        return status == "true"
+    }
+    
+    func fetchUserProfileImage() -> UIImage? {
+        guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return nil }
+        let context = appDelegate.persistentContainer.viewContext
+        // Get the currently logged-in user's email
+        guard let currentUserEmail = KeychainHelper.get(key: "currentUserEmail") else { return nil }
+        let fetchRequest = NSFetchRequest<NSManagedObject>(entityName: "User_Registration")
+        fetchRequest.predicate = NSPredicate(format: "email == %@", currentUserEmail)
+        do {
+            let users = try context.fetch(fetchRequest)
+            if let user = users.first,
+               let imageData = user.value(forKey: "profileImage") as? Data {
+                return UIImage(data: imageData)
+            }
+        } catch {
+            print("Failed to fetch profile image: \(error)")
+        }
+        return nil
+    }
+    
+    @objc func showUserProfile() {
+        let storyboard = UIStoryboard(name: "UserStoryboard", bundle: nil)
+        if let plvc = storyboard.instantiateViewController(withIdentifier: "UserRegistrationViewController") as? UserRegistrationViewController {
+            plvc.objRedirect2 = .EditProfile
+            self.navigationController?.pushViewController(plvc, animated: true)
+        }
+    }
+    
+    @objc func showLoginScreen() {
+        let storyboard = UIStoryboard(name: "UserStoryboard", bundle: nil)
+        if let vc = storyboard.instantiateViewController(withIdentifier: "UserLoginViewController") as? UserLoginViewController {
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
+    }
 }
 
 extension SettingViewController: UITableViewDataSource {
@@ -147,6 +213,30 @@ enum PageType {
     case WishList
     case Register
     case ProductList
+}
+
+extension UIImage {
+    func resize(to size: CGSize) -> UIImage? {
+        UIGraphicsBeginImageContextWithOptions(size, false, 0.0)
+        self.draw(in: CGRect(origin: .zero, size: size))
+        let resized = UIGraphicsGetImageFromCurrentImageContext()
+        UIGraphicsEndImageContext()
+        return resized
+    }
+    
+    func circleMasked() -> UIImage? {
+        let minEdge = min(size.width, size.height)
+        let squareSize = CGSize(width: minEdge, height: minEdge)
+        let rect = CGRect(origin: .zero, size: squareSize)
+        
+        UIGraphicsBeginImageContextWithOptions(squareSize, false, scale)
+        UIBezierPath(ovalIn: rect).addClip()
+        draw(in: rect)
+        
+        let result = UIGraphicsGetImageFromCurrentImageContext()
+        UIGraphicsEndImageContext()
+        return result
+    }
 }
 
 
